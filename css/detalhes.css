@@ -91,7 +91,7 @@
 }
 
 .empresa::after {
-  content: "SOFT SKILLS";
+  content: "SKILLS";
   font-size: 1rem;
   color: #33d9d9;
   position: absolute;
@@ -246,6 +246,7 @@
   top: 23px;
   left: -15px;
 }
+
 @media (max-width: 930px) {
   .footer-list a::before {
     top: 12px;
