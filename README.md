@@ -1,3 +1,3 @@
-# My profile page.
+# Currículo.
 
-### Primeiro projeto.
+Primeiro projeto utilizando HTML, CSS e o básico de JavaScript.
