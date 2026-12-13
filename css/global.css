@@ -48,7 +48,9 @@ body::before {
   height: min(68vw, 1140px);
   background: url("../img/correntes.svg") center top / cover;
   opacity: .18;
-  mask-image: linear-gradient(transparent 4%, black 40%, black 80%, transparent);
+  mask-image: linear-gradient(transparent 4%, black 40%, black 80%, transparent),
+    radial-gradient(ellipse 23% 37% at 47% 39%, #0002, black);
+  mask-composite: intersect;
 }
 body::after {
   position: fixed;
@@ -130,14 +132,17 @@ h2 { font-size: var(--heading); line-height: 1; letter-spacing: -.045em; }
   opacity: .14;
   pointer-events: none;
 }
-.portrait, .language { grid-column: span 3; }
-.experience, .education { grid-column: span 5; container-type: inline-size; }
-.projects, .skills { grid-column: span 4; }
+.language { grid-column: span 3; }
+.experience, .education { container-type: inline-size; }
+.education { grid-column: span 5; }
+.experience { grid-column: span 7; }
+.projects { grid-column: span 5; }
+.skills { grid-column: span 4; }
 .experience h2, .education h2 { font-size: min(var(--heading), 18cqw); }
 
-/* Evita ampliar as fotos junto com o currículo expandido sem JavaScript. */
+/* Evita ampliar a foto do projeto junto com o currículo expandido sem JavaScript. */
 @media (min-width: 761px) {
-  .bento:has(details[open]) :is(.projects, .portrait) {
+  .bento:has(details[open]) .projects {
     align-self: start;
     height: clamp(380px, 35vw, 520px);
   }
@@ -146,6 +151,8 @@ h2 { font-size: var(--heading); line-height: 1; letter-spacing: -.045em; }
 @media (max-width: 1180px) {
   .wrap { width: 91%; }
   .bento { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .experience { grid-column: 1 / -1; }
+  .projects { grid-column: span 4; }
 }
 @media (max-width: 760px) {
   :root { --pad: clamp(21px, 5.6vw, 30px); }

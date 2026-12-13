@@ -1,21 +1,21 @@
 .hero {
-  display: grid;
-  grid-template-columns: 49% 51%;
-  align-items: center;
-  padding-top: clamp(32px, 3vw, 56px);
+  isolation: isolate;
+  padding-top: clamp(38px, 4.75vw, 82px);
 }
 .intro {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 49% 51%;
+  grid-template-rows: 1fr auto auto 1fr;
   align-items: start;
-  padding-block: 16px;
   container-type: inline-size;
 }
+.intro > :where(.availability, h1, .bio, .actions) { grid-column: 1; }
 .availability, .baseline, .location, .motion-toggle, .actions, .actions a, .divider {
   display: flex;
   align-items: center;
 }
 .availability {
+  align-self: end;
   gap: 13px;
   font-size: clamp(.72rem, .91vw, .94rem);
   font-weight: 550;
@@ -33,8 +33,8 @@
   box-shadow: 0 0 0 4px #e1533426;
 }
 .intro h1 {
-  margin: 5.2cqw 0 5.9cqw -.032em;
-  font-size: 22.5cqw;
+  margin: 2.55cqw 0 2.9cqw -.032em;
+  font-size: 11cqw;
   font-weight: 500;
   letter-spacing: -.047em;
   line-height: .86;
@@ -49,7 +49,7 @@
 .bio {
   max-width: min(39ch, 94%);
   color: #d3d0c6;
-  font-size: clamp(1.05rem, 3.35cqw, 1.48rem);
+  font-size: clamp(1.05rem, 1.65cqw, 1.48rem);
   line-height: 1.55;
   letter-spacing: -.018em;
 }
@@ -57,9 +57,9 @@
 .actions {
   max-width: 100%;
   flex-wrap: wrap;
-  gap: clamp(28px, 6cqw, 48px);
-  margin-top: 6.4cqw;
-  font-size: clamp(.94rem, 2.8cqw, 1.125rem);
+  gap: clamp(28px, 3cqw, 48px);
+  margin-top: 3.14cqw;
+  font-size: clamp(.94rem, 1.37cqw, 1.125rem);
   font-weight: 550;
 }
 .actions a { gap: 1.25em; min-height: 48px; }
@@ -82,12 +82,49 @@
 .primary svg { rotate: 45deg; }
 .actions .down { gap: .68em; }
 .down svg { rotate: 90deg; color: var(--gold); }
+
+/* A gravura fica sob as duas colunas, fora do fluxo e da área de interação. */
 .print {
-  width: 103%;
-  position: relative;
-  mix-blend-mode: lighten;
+  position: absolute;
+  z-index: -1;
+  inset: 0 18% 8% 10%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .21;
+  mask-image: radial-gradient(ellipse 49% 52%, #000 20%, #0009 58%, transparent 100%);
 }
-.koi { width: 100%; height: auto; pointer-events: none; }
+.print img {
+  width: 100%;
+  height: 106%;
+  object-fit: cover;
+  object-position: 50% 68%;
+}
+.portrait {
+  position: relative;
+  grid-area: 1 / 2 / 5 / 3;
+  place-self: center;
+  width: min(73%, 525px);
+  margin-left: 7%;
+  aspect-ratio: 549 / 656;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: auto -5% 0;
+  aspect-ratio: 1;
+  background: var(--lacquer) url("../img/grao.svg");
+  background-blend-mode: soft-light;
+  border-radius: 50%;
+  outline: 1px solid #d3ac77b3;
+  outline-offset: 8px;
+}
+.portrait-mask { position: absolute; inset: 0; }
+.avatar {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) sepia(.5) contrast(1.15);
+  transform: translateY(var(--parallax, 0px));
+}
 .foam {
   position: absolute;
   inset: 0;
@@ -99,9 +136,8 @@
 .baseline {
   min-height: 44px;
   justify-content: space-between;
-  grid-column: 1 / -1;
   gap: clamp(20px, 2.4vw, 38px);
-  margin: clamp(24px, 2vw, 36px) 0 clamp(35px, 4.4vw, 80px);
+  margin: clamp(42px, 4.4vw, 72px) 0 clamp(35px, 4.4vw, 80px);
   color: var(--muted);
   font-size: clamp(.83rem, 1vw, .98rem);
 }
@@ -124,50 +160,29 @@
 .play, .paused .pause { display: none; }
 .paused .play { display: block; }
 
-.portrait { padding: 0; background: var(--paper); }
-.portrait-mask { position: absolute; inset: 0; }
-.portrait-mask::before {
-  content: "";
-  position: absolute;
-  width: 81%;
-  left: 9.5%;
-  top: 12%;
-  aspect-ratio: 1;
-  background: var(--lacquer);
-  border-radius: 50%;
-}
-.avatar {
-  position: absolute;
-  bottom: 0;
-  width: 114%;
-  left: -7%;
-  height: 95%;
-  object-fit: cover;
-  object-position: 50% 0;
-  filter: grayscale(1) sepia(.5) contrast(1.15);
-  transform: translateY(var(--parallax, 0px));
-}
 @media (max-width: 980px) {
-  .intro h1 { font-size: 23cqw; }
+  .intro h1 { font-size: 11.27cqw; }
   .availability { font-size: .68rem; letter-spacing: .12em; }
   .actions { gap: 20px; }
   .actions .primary { padding: .86em 1.1em; gap: 1em; }
 }
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding-top: 36px; }
-  .intro { padding-block: 0; }
-  .intro h1 { margin-block: .28em; }
-  .bio { max-width: min(40ch, 100%); font-size: clamp(1rem, 4.35cqw, 1.26rem); }
+  .hero { padding-top: 32px; }
+  .intro { grid-template-columns: 61% 39%; grid-template-rows: auto; }
+  .intro > :where(.availability, .bio, .actions) { grid-column: 1 / -1; }
+  .intro h1 { align-self: center; margin-block: .36em; font-size: 15cqw; }
+  .portrait { grid-row: 2; width: 86%; margin-left: 4%; }
+  .portrait::before { outline-offset: 4px; }
+  .print { inset: 0 -9px auto -18px; aspect-ratio: 1 / 1.04; max-height: 100%; opacity: .18; }
+  .print img { object-position: 50% 96%; }
+  .availability { margin-bottom: 20px; }
+  .bio { margin-top: 24px; max-width: min(40ch, 100%); font-size: clamp(1rem, 4.35cqw, 1.26rem); }
   .actions { font-size: 1rem; gap: 7cqw; margin-top: 25px; }
-  .print { width: min(100%, 470px); justify-self: center; margin-top: 32px; }
   .baseline { gap: 14px; margin: 18px 0 30px; }
   .divider { gap: 0; }
   .divider svg, .motion-toggle span { display: none; }
   .motion-toggle { justify-content: center; min-width: 44px; }
   .motion-toggle svg { width: 35px; height: 35px; }
-  .portrait { aspect-ratio: 1 / .97; }
-  .avatar { width: 89%; left: 5.5%; }
-  .portrait-mask::before { width: 72%; left: 14%; }
 }
 @media (max-width: 374px) {
   .actions { font-size: .9rem; gap: 14px; }

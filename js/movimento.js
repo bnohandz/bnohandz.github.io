@@ -48,7 +48,7 @@ function setupParallax() {
     if (!portrait.classList.contains('out-of-view')) {
       const { top, height } = portrait.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight + height)));
-      portrait.style.setProperty('--parallax', `${progress * 5}%`);
+      portrait.style.setProperty('--parallax', `${(progress - .5) * 3}%`);
     }
   }
   function schedule() {
@@ -61,10 +61,10 @@ function setupParallax() {
   return update;
 }
 
-// As coordenadas pertencem ao viewBox da gravura, inclusive em telas de toque.
+// As coordenadas pertencem ao viewBox sobre o avatar, inclusive em telas de toque.
 function setupRipples() {
-  const print = document.querySelector('.print');
-  const water = print.querySelector('.foam');
+  const portrait = document.querySelector('.portrait');
+  const water = portrait.querySelector('.foam');
   let last = -Infinity;
 
   function ripple(event) {
@@ -84,8 +84,8 @@ function setupRipples() {
     ring.addEventListener('animationcancel', () => ring.remove());
     water.append(ring);
   }
-  print.addEventListener('pointermove', ripple, { passive: true });
-  print.addEventListener('pointerdown', ripple, { passive: true });
+  portrait.addEventListener('pointermove', ripple, { passive: true });
+  portrait.addEventListener('pointerdown', ripple, { passive: true });
 }
 
 function setupMagnets() {

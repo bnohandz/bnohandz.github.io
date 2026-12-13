@@ -7,8 +7,8 @@
   .intro.in-view .line > span { animation: headline 1s var(--ease) .08s backwards; }
   .intro.in-view .line + .line > span { animation-delay: .19s; }
   .intro.in-view .actions { animation: slide .8s var(--ease) .28s backwards; }
-  .print.in-view { animation: ink 1.42s var(--ease) backwards; }
-  .koi { transform: translateY(var(--drift, 0)); }
+  .print.in-view { animation: ink 1.6s ease-out backwards; }
+  .print img { transform: translateY(var(--drift, 0)); }
   .in-view .foam g:not(.ripple) { animation: spray 5s ease-out infinite; }
   .foam g:nth-child(2) { animation-delay: -2s; }
   .foam g:nth-child(3) { animation-delay: -1s; }
@@ -62,8 +62,7 @@
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @keyframes ink {
-  from { clip-path: circle(0% at 50% 25%); opacity: 0; }
-  to { clip-path: circle(95% at 50% 25%); }
+  from { opacity: 0; }
 }
 @keyframes spray {
   0%, 100% { opacity: 0; }
