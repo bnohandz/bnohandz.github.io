@@ -76,8 +76,12 @@
   height: 99%;
   width: 99%;
   object-fit: contain;
-  filter: drop-shadow(1px 9px 6px #37235828);
+  filter: drop-shadow(1px 8px 5px #37235826);
+  transform: perspective(750px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform .5s var(--ease);
 }
+.out-of-view .sculpture, .background-tab .sculpture { transition: none; }
+.monogram { transform-origin: center; }
 .register { position: absolute; width: 16px; height: 16px; left: 18px; top: 18px; }
 .register + .register { left: auto; right: 18px; }
 .motion-toggle {

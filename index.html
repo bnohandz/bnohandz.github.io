@@ -79,8 +79,52 @@
     </figure>
 
     <div class="card art">
-      <img class="sculpture" src="./img/escultura.webp" width="700" height="700" alt="">
-      <canvas class="sculpture" width="640" height="640" aria-hidden="true" hidden></canvas>
+      <svg class="sculpture" viewBox="0 0 480 480" aria-hidden="true">
+        <defs>
+          <linearGradient id="ink" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop stop-color="#12101e"/>
+            <stop offset=".45" stop-color="#090911"/>
+            <stop offset="1" stop-color="#171322"/>
+          </linearGradient>
+          <linearGradient id="gleam">
+            <stop stop-color="#2f50ee" stop-opacity="0"/>
+            <stop offset=".42" stop-color="#415de4" stop-opacity=".7"/>
+            <stop offset=".5" stop-color="#bedaff"/>
+            <stop offset=".58" stop-color="#5168fa" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#253ec8" stop-opacity="0"/>
+          </linearGradient>
+          <g id="letter-b">
+            <!-- A curva de cada pena guia a revelação do respectivo traço. -->
+            <path data-time="0 680" data-pen="M138 118C59 163 43 83 107 60S210 76 270 62" data-width="75"
+              d="M119 132C97 146 56 133 58 98C61 50 127 27 192 46C213 52 233 64 253 62L178 98C162 74 130 61 102 67C49 79 61 146 106 128L115 122Z"/>
+            <path data-time="370 910" data-pen="M83 165L346 42" data-width="18"
+              d="M96 156L331 46L337 49L334 53L101 162L91 161Z"/>
+            <path data-time="630 1210" data-pen="M148 100V301Q148 331 85 368" data-width="94"
+              d="M101 158L191 116Q184 125 184 151V314L100 354Q141 328 141 305V279L103 288L141 254V214L106 216L141 186V180Q141 147 101 162Z"/>
+            <path data-time="770 1270" data-pen="M217 77V331" data-width="60"
+              d="M184 120L240 94Q236 108 236 131V292L187 315Q196 303 196 280V131Q196 116 184 120Z"/>
+            <path data-time="915 1530" data-pen="M310 25C310 79 357 92 342 147S245 232 149 279" data-width="71"
+              d="M282 73L334 49C325 69 370 84 369 128C368 181 310 207 251 233L165 273L162 266L247 226C304 198 330 173 321 135C314 107 291 101 282 73Z"/>
+            <path data-time="1120 1530" data-pen="M82 364L366 229" data-width="19"
+              d="M102 349L348 232L352 237L109 355L97 356Z"/>
+            <path data-time="1260 2040" data-pen="M220 242C334 187 394 265 390 316S354 425 275 395S117 330 67 421" data-width="77"
+              d="M239 231C316 184 419 228 418 310C418 378 357 423 292 420C221 417 161 351 99 385C89 390 81 398 76 406L72 394C91 354 164 336 226 358C270 376 300 409 339 394C379 378 383 318 359 273C335 230 291 214 245 237Z"/>
+            <path data-time="1840 2440" data-pen="M95 367C38 427 124 457 198 380S301 293 369 352" data-width="61"
+              d="M77 388C52 419 89 447 131 434C167 423 187 399 216 367C250 329 302 313 322 358L326 359C326 337 342 334 358 340C325 290 258 308 210 362C177 398 159 418 128 427C88 439 65 414 87 387Z"/>
+          </g>
+          <mask id="letter-clip">
+            <use href="#letter-b" fill="white"/>
+          </mask>
+        </defs>
+        <g class="monogram">
+          <use href="#letter-b" y="5" fill="#151143"/>
+          <use href="#letter-b" y="2.5" fill="#3154de"/>
+          <use href="#letter-b" fill="url(#ink)"/>
+          <g mask="url(#letter-clip)">
+            <rect class="gleam" x="-280" y="0" width="125" height="480" fill="url(#gleam)"/>
+          </g>
+        </g>
+      </svg>
       <svg class="register" aria-hidden="true"><use href="#plus"/></svg>
       <svg class="register" aria-hidden="true"><use href="#plus"/></svg>
       <button class="motion-toggle circle" type="button" aria-label="Pausar animações" title="Pausar animações" hidden>

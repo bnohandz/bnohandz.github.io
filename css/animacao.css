@@ -9,7 +9,6 @@
   .portrait.in-view .portrait-mask { animation: uncover .96s var(--ease) .09s backwards; }
   .intro.in-view .star { animation: rotate 36s linear infinite; }
   .location.in-view .globe { animation: rock 7s ease-in-out infinite alternate; }
-  .art.in-view img { animation: drift 4s ease-in-out infinite alternate; }
   .language.in-view .hello { animation: stamp .9s var(--ease) .14s backwards; }
   .in-view .job, .job[open] .job-body, .in-view .studies > div,
   .in-view .group:not(.inactive) li { animation: slide .62s var(--ease) backwards; }
@@ -31,7 +30,7 @@
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
-  .out-of-view *, .background-tab *, .paused :is(.star, .globe, .art img) { animation-play-state: paused !important; }
+  .out-of-view *, .background-tab *, .paused :is(.star, .globe) { animation-play-state: paused !important; }
 }
 @media (hover: hover) and (pointer: fine) {
   .project:hover .project-photo { transform: scale(1.075); filter: brightness(1.5); }
@@ -69,9 +68,6 @@
 }
 @keyframes rock {
   to { transform: rotate(17deg); }
-}
-@keyframes drift {
-  to { transform: translateY(-2%) rotate(-9deg); }
 }
 @keyframes stamp {
   from { scale: .72; rotate: 14deg; opacity: 0; }

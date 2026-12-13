@@ -1,3 +1,5 @@
+import { setupArt } from './escultura.js';
+
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -64,68 +66,14 @@ function setupMagnets() {
   });
 }
 
-function setupArt() {
-  const card = document.querySelector('.art');
-  const poster = card.querySelector('img');
-  const canvas = card.querySelector('canvas');
-  let draw, loading = false, frame = 0, last = 0, elapsed = 0;
-  let x = 0, y = 0, targetX = 0, targetY = 0;
-
-  card.addEventListener('pointermove', event => {
-    if (!pointer.matches || root.classList.contains('paused')) return;
-    const rect = card.getBoundingClientRect();
-    targetX = (event.clientX - rect.left) / rect.width - .5;
-    targetY = (event.clientY - rect.top) / rect.height - .5;
-  });
-  card.addEventListener('pointerleave', () => { targetX = targetY = 0; });
-
-  function render(now) {
-    frame = requestAnimationFrame(render);
-    if (now - last < 1000 / 30 - 1) return;
-    elapsed += Math.min(now - last, 50) / 1000;
-    last = now;
-    x += (targetX - x) * .1;
-    y += (targetY - y) * .1;
-    draw(elapsed, x, y);
-  }
-
-  // O pôster continua visível se a GPU ou o módulo não estiverem disponíveis.
-  function sync() {
-    cancelAnimationFrame(frame);
-    if (document.hidden || card.classList.contains('out-of-view') || root.classList.contains('paused')) return;
-    if (draw) {
-      last = performance.now();
-      frame = requestAnimationFrame(render);
-    } else if (!loading) {
-      loading = true;
-      import('./escultura.js').then(({ createSculpture }) => {
-        draw = createSculpture(canvas);
-        if (!draw) return;
-        draw(0, 0, 0);
-        canvas.hidden = false;
-        poster.hidden = true;
-        sync();
-      }).catch(() => { canvas.hidden = true; });
-    }
-  }
-
-  canvas.addEventListener('webglcontextlost', () => {
-    draw = null;
-    canvas.hidden = true;
-    poster.hidden = false;
-    cancelAnimationFrame(frame);
-  });
-  return sync;
-}
-
 export function setupMotion(updateClock) {
   const button = document.querySelector('.motion-toggle');
-  const updateArt = setupArt();
+  const updateArt = setupArt(pointer);
   const updatePortrait = setupParallax();
   let paused = false;
 
   function sync() {
-    updateArt();
+    updateArt(paused, reduced.matches);
     updatePortrait();
     updateClock();
   }
