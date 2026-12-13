@@ -42,12 +42,16 @@
   -webkit-text-stroke: 1.6px var(--ink);
   text-shadow: -.015em .015em var(--ink), -.03em .03em var(--ink), -.045em .045em var(--ink), -.06em .06em var(--ink);
 }
-.language p {
+.language ul {
+  border-top: var(--rule);
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.language li {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  border-top: var(--rule);
-  padding-top: 16px;
   font-size: 1.3rem;
   font-weight: 580;
 }
@@ -57,7 +61,7 @@
   .studies { gap: 18px; }
   .studies p { font-size: .86rem; }
   .degree h3 { font-size: 3.85vw; }
-  .language p { font-size: 1.1rem; }
+  .language li { font-size: 1.1rem; }
   .language span { font-size: .92rem; }
 }
 @media (max-width: 760px) {
