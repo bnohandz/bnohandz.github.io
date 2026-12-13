@@ -1,164 +1,70 @@
-.formacao {
-  background: var(--cor-2);
-}
-
-.formacao-container {
-  font-family: "nunito", "kanit", arial, sans-serif;
-  padding: 120px 20px 40px 20px;
-  padding-top: 120px;
-  max-width: 1200px;
-  margin: 60px auto 0px auto;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 100px;
-  position: relative;
-}
-
-.formacao .subtitulo {
-  order: 2;
-  color: #fff;
-  max-width: 3ch;
-  text-align: end;
-}
-
-.formacao-texto {
-  font-size: 1.5rem;
-  line-height: 1.33;
-  margin-bottom: 60px;
-  max-width: 28rem;
-  color: #3d3d3d;
-}
-
-.formacao-texto strong {
-  color: #000;
-}
-
-.faculdade-lista {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  /* max-width: 611px; */
-}
-
-.faculdade-box {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: linear-gradient(45deg, #141414, #303030);
-  border-radius: 4px;
-  padding: 20px;
-  position: relative;
-}
-
-.faculdade-tipo {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: #a3a3a3;
-}
-
-.faculdade-curso {
-  flex: 1;
-  font-size: 1.125rem;
-  line-height: 1.4;
-  color: #fff;
-  max-width: 110px;
-}
-
-.faculdade-ano {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: #8f8f8f;
-}
-
-.faculdade-instituicao {
-  font-size: 1.125rem;
-  display: block;
-  color: #a3a3a3;
-}
-
-.formacao-form-ext h3 {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: #525252;
-  margin: 40px 0px 20px 40px;
-  position: relative;
-}
-
-.formacao-form-ext p {
-  font-size: 1.125rem;
-  line-height: 1.4;
-  color: #141414;
-  margin-bottom: 80px;
-}
-
-.formacao-extra {
+.education { background: var(--cream); }
+.studies {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: var(--pad);
+  margin-top: var(--pad);
 }
-
-.idiomas img {
-  display: inline-block;
-  margin-left: 10px;
+.degree, .courses {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: var(--rule);
 }
-
-@media (max-width: 1000px) {
-  .formacao-container {
-    gap: 20px;
-  }
-
-  .formacao .subtitulo {
-    /* max-width: 2.5ch; */
-    font-size: 6.25rem;
-    place-self: center end;
-  }
+.studies p { font-size: clamp(.9rem, 1.25vw, 1.2rem); }
+.studies h3 { font-weight: 560; }
+.degree h3 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: .96;
+  letter-spacing: -.075em;
 }
+.studies span { margin-left: .8em; font-size: .88em; }
+.courses h3 { font-size: clamp(1.15rem, 1.7vw, 1.8rem); line-height: 1.2; letter-spacing: -.045em; margin-bottom: 5px; }
 
-@media (max-width: 930px) {
-  .formacao-container {
-    grid-template-columns: 1fr;
-  }
-
-  .formacao .subtitulo {
-    grid-row: 1;
-    justify-self: start;
-    word-break: initial;
-    text-transform: capitalize;
-  }
+.language {
+  background: var(--lavender);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  container-type: inline-size;
 }
-
-@media (max-width: 600px) {
-  .formacao .subtitulo {
-    color: #141414;
-    font-size: 2rem;
-  }
+.hello {
+  align-self: center;
+  transform: rotate(-10deg);
+  font-size: 34cqw;
+  letter-spacing: -.09em;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--lavender);
+  -webkit-text-stroke: 1.6px var(--ink);
+  text-shadow: -.015em .015em var(--ink), -.03em .03em var(--ink), -.045em .045em var(--ink), -.06em .06em var(--ink);
 }
-
-@media (max-width: 580px) {
-  .faculdade-lista {
-    gap: 10px;
-    justify-content: start;
-  }
-
-  .faculdade-box {
-    min-width: 120px;
-  }
+.language p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: var(--rule);
+  padding-top: 16px;
+  font-size: 1.3rem;
+  font-weight: 580;
 }
+.language span { font-weight: 450; font-size: 1rem; }
 
-@media (max-width: 400px) {
-  .faculdade-box {
-    flex: none;
-    min-width: 230px;
-  }
-
-  .formacao-extra {
-    grid-template-columns: 1fr;
-  }
-
-  .formacao-form-ext h3 {
-    margin-bottom: 10px;
-  }
+@media (min-width: 761px) and (max-width: 960px) {
+  .studies { gap: 18px; }
+  .studies p { font-size: .86rem; }
+  .degree h3 { font-size: 3.85vw; }
+  .language p { font-size: 1.1rem; }
+  .language span { font-size: .92rem; }
+}
+@media (max-width: 760px) {
+  .studies { grid-template-columns: 1fr; }
+  .studies br { display: none; }
+  .degree h3 { font-size: clamp(2rem, 6vw, 3rem); }
+  .courses h3 { font-size: 1.37rem; }
+  .language { gap: 36px; }
+  .hello { font-size: min(30cqw, 6.8rem); }
 }
