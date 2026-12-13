@@ -1,9 +1,8 @@
 @import "./global.css";
-@import "./cores.css";
-@import "./animacao.css";
 @import "./header.css";
 @import "./introducao.css";
 @import "./experiencia.css";
+@import "./projetos.css";
 @import "./formacao.css";
 @import "./footer.css";
-@import "./detalhes.css";
+@import "./animacao.css";

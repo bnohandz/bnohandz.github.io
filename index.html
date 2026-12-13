@@ -1,186 +1,409 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Bruno Fernandes | Portifólio</title>
-  <meta name="description" content="Desenvolvedor Front-End e UX/UI Designer, localizado em São Paulo">
-
-  <link rel="icon" href="./Favicon.svg" type="image/svg+xml">
-  <!-- <link rel="preload" href="./css/style.min.css" as="style"> -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d171b">
+  <title>Bruno Fernandes | Portfólio</title>
+  <meta name="description" content="Desenvolvedor front-end em formação em São Paulo. Conheça meus projetos, meus estudos em UI/UX e minha experiência em infraestrutura e suporte de TI.">
+  <link rel="icon" href="./Favicon.svg?v=b" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="./fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&family=Nunito&display=swap" rel="stylesheet">
+  <script>
+    // Reserva o espaço dos controles até a inicialização dos módulos.
+    document.documentElement.classList.add('preparing');
+    setTimeout(() => document.documentElement.classList.remove('preparing'), 900);
+  </script>
+  <script type="module" src="./js/script.js"></script>
 </head>
 
-<body>
-  <header class="header-bg">
-    <div class="header-container">
-      <h1><a href="https://www.github.com/bnohandz" target="_blank">Bruno Fernandes</a></h1>
-      <nav aria-label="primária">
-        <ul class="header-menu">
-          <li><a href="#experiencia">Experiência</a></li>
-          <li><a href="#formacao">Formação</a></li>
-          <li><a href="#contato">Contato</a></li>
-          <li><a href="./bikcraft/index.html" target="_blank">Último Projeto</a></li>
-        </ul>
-      </nav>
-    </div>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h17m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M4 12h16M12 4v16" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </symbol>
+      <g id="ripple" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <ellipse rx="76" ry="66" stroke-dasharray="182 9 38 17 131 8 27 19" />
+        <ellipse rx="70" ry="61" stroke-dasharray="98 6 150 21 76 9 40 10" />
+        <ellipse rx="58" ry="50" stroke-dasharray="42 57 83 40 96 23" />
+      </g>
+      <symbol id="waves" viewBox="0 0 68 32" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M17 17a17 17 0 0 1 34 0M21 17a13 13 0 0 1 26 0M25 18a9 9 0 0 1 18 0M29 21a5 5 0 1 1 10 0" transform="translate(0 1)" />
+        <path id="arc" d="M1 31a17 17 0 0 1 34 0M5 31a13 13 0 0 1 26 0M9 31a9 9 0 0 1 18 0M13 31a5 5 0 0 1 10 0" />
+        <use href="#arc" x="32" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="header wrap">
+    <a class="brand" href="#inicio" aria-label="Bruno Fernandes, início">
+      <span class="art" aria-hidden="true">
+        <svg class="sculpture" viewBox="0 0 480 480" aria-hidden="true">
+          <defs>
+            <linearGradient id="gleam">
+              <stop stop-color="#fff9cd" stop-opacity="0" />
+              <stop offset=".5" stop-color="white" />
+              <stop offset="1" stop-color="#fff9cd" stop-opacity="0" />
+            </linearGradient>
+            <g id="letter-b">
+              <!-- A curva de cada pena guia a revelação do respectivo traço. -->
+              <path data-time="0 680" data-pen="M138 118C59 163 43 83 107 60S210 76 270 62" data-width="75" d="M119 132C97 146 56 133 58 98C61 50 127 27 192 46C213 52 233 64 253 62L178 98C162 74 130 61 102 67C49 79 61 146 106 128L115 122Z" />
+              <path data-time="370 910" data-pen="M83 165L346 42" data-width="18" d="M96 156L331 46L337 49L334 53L101 162L91 161Z" />
+              <path data-time="630 1210" data-pen="M148 100V301Q148 331 85 368" data-width="94" d="M101 158L191 116Q184 125 184 151V314L100 354Q141 328 141 305V279L103 288L141 254V214L106 216L141 186V180Q141 147 101 162Z" />
+              <path data-time="770 1270" data-pen="M217 77V331" data-width="60" d="M184 120L240 94Q236 108 236 131V292L187 315Q196 303 196 280V131Q196 116 184 120Z" />
+              <path data-time="915 1530" data-pen="M310 25C310 79 357 92 342 147S245 232 149 279" data-width="71" d="M282 73L334 49C325 69 370 84 369 128C368 181 310 207 251 233L165 273L162 266L247 226C304 198 330 173 321 135C314 107 291 101 282 73Z" />
+              <path data-time="1120 1530" data-pen="M82 364L366 229" data-width="19" d="M102 349L348 232L352 237L109 355L97 356Z" />
+              <path data-time="1260 2040" data-pen="M220 242C334 187 394 265 390 316S354 425 275 395S117 330 67 421" data-width="77" d="M239 231C316 184 419 228 418 310C418 378 357 423 292 420C221 417 161 351 99 385C89 390 81 398 76 406L72 394C91 354 164 336 226 358C270 376 300 409 339 394C379 378 383 318 359 273C335 230 291 214 245 237Z" />
+              <path data-time="1840 2440" data-pen="M95 367C38 427 124 457 198 380S301 293 369 352" data-width="61" d="M77 388C52 419 89 447 131 434C167 423 187 399 216 367C250 329 302 313 322 358L326 359C326 337 342 334 358 340C325 290 258 308 210 362C177 398 159 418 128 427C88 439 65 414 87 387Z" />
+            </g>
+            <mask id="letter-clip">
+              <use href="#letter-b" fill="white" />
+            </mask>
+          </defs>
+          <g class="monogram">
+            <use href="#letter-b" fill="currentColor" />
+            <g mask="url(#letter-clip)">
+              <rect class="gleam" x="-280" y="0" width="125" height="480" fill="url(#gleam)" />
+            </g>
+          </g>
+        </svg>
+      </span>
+      Bruno Fernandes
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#inicio" aria-current="location">Início</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#formacao">Formação</a>
+    </nav>
+    <a class="contact-link" href="#contato" data-magnet>Contato <svg class="ne" aria-hidden="true">
+        <use href="#arrow" />
+      </svg></a>
+    <button class="menu-toggle circle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu principal" hidden>
+      <span></span><span></span>
+    </button>
   </header>
 
-  <main class="introducao">
-    <img src="./img/Perfil.webp" alt="foto de perfil" width="359" height="359" data-anime="2000">
+  <main id="conteudo">
+    <section class="hero wrap" aria-labelledby="nome">
+      <figure class="print card" aria-hidden="true">
+        <img src="./img/tigre.webp" width="736" height="1047" alt="">
+      </figure>
+      <div class="intro card">
+        <p class="availability">Disponível para novos projetos</p>
+        <h1 id="nome">
+          <span class="line"><span>Bruno</span></span>
+          <span class="line"><span>Fernandes<span class="vermilion" aria-hidden="true">.</span></span></span>
+        </h1>
+        <figure class="card portrait">
+          <div class="portrait-mask">
+            <img class="avatar" src="./img/Perfil.webp" width="549" height="656" alt="Avatar ilustrado de Bruno Fernandes" fetchpriority="high">
+          </div>
+          <svg class="foam" viewBox="0 0 600 600" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+            <g>
+              <circle cx="105" cy="26" r="1.7" />
+              <circle cx="80" cy="32" r="2.5" />
+              <circle cx="36" cy="58" r="1.2" />
+            </g>
+            <g>
+              <circle cx="561" cy="42" r="2.4" />
+              <circle cx="569" cy="57" r="1.5" />
+              <circle cx="588" cy="89" r="2" />
+            </g>
+            <g>
+              <circle cx="540" cy="522" r="1.7" />
+              <circle cx="558" cy="512" r="2.3" />
+              <circle cx="526" cy="559" r="1.5" />
+            </g>
+            <g>
+              <circle cx="62" cy="548" r="2.4" />
+              <circle cx="45" cy="540" r="1.6" />
+              <circle cx="95" cy="555" r="1.1" />
+            </g>
+          </svg>
+        </figure>
+        <p class="bio">Desenvolvedor <strong>front-end em formação</strong>, com foco em <strong>UI/UX</strong> e experiência em infraestrutura e suporte de TI.</p>
+        <div class="actions">
+          <a href="#projetos" class="primary" data-magnet>Ver projetos <svg aria-hidden="true">
+              <use href="#arrow" />
+            </svg></a>
+          <a href="#experiencia" class="down">Experiência <svg aria-hidden="true">
+              <use href="#arrow" />
+            </svg></a>
+        </div>
+      </div>
+      <div class="baseline">
+        <div class="location card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.8" />
+          </svg>
+          <span>São Paulo, BR</span>
+          <time hidden></time>
+        </div>
+        <span class="divider" aria-hidden="true"><svg>
+            <use href="#waves" />
+          </svg></span>
+        <button class="motion-toggle" type="button" aria-label="Pausar animações" title="Pausar animações" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z" />
+            <path class="play" d="M5 3l12 7-12 7z" />
+          </svg>
+          <span aria-hidden="true">Pausar animações</span>
+        </button>
+      </div>
+    </section>
 
-    <div class="fadeInRight" data-anime="1200">
-      <span class="intro-detail-up fadeInUp" data-anime="1600"></span>
-      <h1>
-        Desenvolvedor<br>
-        Front End &<br>
-        UX/UI Design
-        <span class="intro-detail-down fadeInDown" data-anime="1600"></span>
-      </h1>
-      <p> Localizado em São Paulo.</p>
+    <div class="wrap bento">
+      <section class="card panel experience" id="experiencia" aria-labelledby="xp-title">
+        <div class="card-heading">
+          <h2 id="xp-title">Experiência</h2>
+          <svg class="decoration" aria-hidden="true">
+            <use href="#waves" />
+          </svg>
+        </div>
+
+        <details class="job">
+          <summary class="job-link">
+            <span><strong>Stefanini Brasil</strong><span class="job-title">Analista de suporte júnior</span></span>
+            <span class="period"><time datetime="2026-08">ago. 2026</time> – atual</span>
+            <svg aria-hidden="true">
+              <use href="#plus" />
+            </svg>
+          </summary>
+          <div class="job-body">
+            <h3>Stefanini Brasil</h3>
+            <p>Tempo integral · Presencial<span class="tenure"></span></p>
+            <p>São Bernardo do Campo, São Paulo, Brasil</p>
+          </div>
+        </details>
+        <details class="job">
+          <summary class="job-link">
+            <span><strong class="job-title">SBK Tecnologia Ltda.</strong><span>Estagiário → Analista de suporte técnico</span></span>
+            <span class="period">2023 – 2026</span>
+            <svg aria-hidden="true">
+              <use href="#plus" />
+            </svg>
+          </summary>
+          <div class="job-body">
+            <p>2 anos e 7 meses · São Bernardo do Campo, São Paulo, Brasil</p>
+            <ol class="roles">
+              <li>
+                <h3>Analista de suporte técnico</h3>
+                <p><time datetime="2024-06">jun. de 2024</time> – <time datetime="2026-02">fev. de 2026</time> · 1 ano e 9 meses</p>
+                <p>Tempo integral · Presencial</p>
+                <p class="role-description">Responsável pela administração de ambientes Microsoft, incluindo gerenciamento de usuários e controle de acessos, manutenção de equipamentos, gestão de ativos e inventário, além do atendimento e resolução de chamados por meio de ferramentas ITSM.</p>
+                <ul class="tags">
+                  <li>CrowdStrike Falcon</li>
+                  <li>Gestão de controle de acesso</li>
+                  <li>Troubleshooting Windows</li>
+                  <li>Hyper-V</li>
+                  <li>Active Directory</li>
+                  <li>ITSM</li>
+                  <li>Microsoft 365 (Admin Center)</li>
+                  <li>Windows Server</li>
+                </ul>
+              </li>
+              <li>
+                <h3>Estagiário</h3>
+                <p><time datetime="2023-08">ago. de 2023</time> – <time datetime="2024-06">jun. de 2024</time> · 11 meses</p>
+                <p>Estágio</p>
+                <ul class="tags">
+                  <li>Manutenção de computadores</li>
+                  <li>Manutenção de equipamentos</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </details>
+        <details class="job">
+          <summary class="job-link">
+            <span><strong>Carrefour</strong><span class="job-title">Operacional</span></span>
+            <span class="period">2018 – 2022</span>
+            <svg aria-hidden="true">
+              <use href="#plus" />
+            </svg>
+          </summary>
+          <div class="job-body">
+            <h3>Carrefour Comércio e Indústria Ltda.</h3>
+            <p>Atuação em ambiente de alta demanda, com foco em atendimento ao público, organização de processos, responsabilidade operacional e trabalho em equipe, desenvolvendo habilidades de comunicação e resolução de problemas.</p>
+            <ul class="tags">
+              <li>Responsabilidade</li>
+              <li>Discrição</li>
+              <li>Comunicação</li>
+              <li>Atendimento ao público</li>
+              <li>Agilidade operacional</li>
+              <li>Trabalho sob pressão</li>
+            </ul>
+          </div>
+        </details>
+        <details class="job">
+          <summary class="job-link">
+            <span><strong>CAMP</strong><span class="job-title">Aprendiz</span></span>
+            <span class="period">2014 – 2015</span>
+            <svg aria-hidden="true">
+              <use href="#plus" />
+            </svg>
+          </summary>
+          <div class="job-body">
+            <h3>CAMP Centro de Formação e Integração Social</h3>
+            <p>Apoio às rotinas administrativas com organização, controle e distribuição de documentos físicos, incluindo gestão de arquivos inativos conforme normas internas, fortalecendo disciplina, organização e trabalho em equipe.</p>
+            <ul class="tags">
+              <li>Ética</li>
+              <li>Trabalho em equipe</li>
+              <li>Flexibilidade</li>
+              <li>Organização</li>
+              <li>Proatividade</li>
+              <li>Pontualidade</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="projects" id="projetos" aria-label="Projetos">
+        <a class="card panel project" href="./bikcraft/index.html" target="_blank" rel="noopener">
+          <img class="project-photo" src="./bikcraft/img/fotos/introducao.jpg" alt="" width="1280" height="1600" loading="lazy">
+          <div>
+            <p>Projeto em destaque</p>
+            <h2><img src="./bikcraft/img/bikcraft.svg" alt="Bikcraft" width="136" height="32"></h2>
+          </div>
+          <span class="circle" data-magnet><svg class="ne" aria-hidden="true">
+              <use href="#arrow" />
+            </svg></span>
+          <span class="sr-only">Abrir em nova aba</span>
+        </a>
+      </section>
+
+      <section id="competencias" class="card panel skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Competências</h2>
+        <div class="groups" aria-live="polite" aria-atomic="true">
+          <div class="group">
+            <h3>Infraestrutura</h3>
+            <ul>
+              <li>Windows Server</li>
+              <li>Hyper-V</li>
+              <li>Active Directory</li>
+              <li>Suporte de TI</li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Sistemas e ferramentas</h3>
+            <ul>
+              <li>Microsoft 365</li>
+              <li>Admin Center</li>
+              <li>ITSM</li>
+              <li>Controle de acesso</li>
+            </ul>
+            <p>Troubleshooting Windows</p>
+          </div>
+          <div class="group">
+            <h3>Desenvolvimento</h3>
+            <ul>
+              <li>Front-end</li>
+              <li>UI/UX Design</li>
+            </ul>
+            <p>Noções de Java, Python e SQL.</p>
+            <p>Ao criar interfaces, priorizo desempenho, segurança e usabilidade em produção.</p>
+          </div>
+        </div>
+        <div class="controls" hidden>
+          <button type="button" class="circle" aria-label="Categoria anterior"><svg aria-hidden="true">
+              <use href="#arrow" />
+            </svg></button>
+          <span aria-hidden="true"></span>
+          <button type="button" class="circle" aria-label="Próxima categoria"><svg aria-hidden="true">
+              <use href="#arrow" />
+            </svg></button>
+        </div>
+      </section>
+
+      <section class="card panel education" id="formacao" aria-labelledby="education-title">
+        <h2 id="education-title">Formação</h2>
+        <div class="studies">
+          <div class="degree">
+            <p>Concluído</p>
+            <h3>Ciência da <br>Computação</h3>
+            <p>UniAmérica <span>2022 – 2026</span></p>
+          </div>
+          <div class="courses">
+            <p>Cursos online</p>
+            <div>
+              <h3>UI/UX Design</h3>
+              <p>Origamid <span>2022 – 2023</span></p>
+            </div>
+            <div>
+              <h3>Desenvolvedor Front-End</h3>
+              <p>Origamid <span>2022 – 2023</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card panel language" id="idiomas" aria-labelledby="language-title">
+        <h2 id="language-title">Idiomas</h2>
+        <ul class="signpost">
+          <li class="sign">
+            <img src="./img/reino-unido.svg" alt="" width="60" height="40">
+            <span class="sr-only">Inglês</span>
+            <span class="sign-name" lang="en" aria-hidden="true">English</span>
+            <span class="sign-level">B2</span>
+          </li>
+          <li class="sign sign-left">
+            <img src="./img/espanha.svg" alt="" width="60" height="40">
+            <span class="sr-only">Espanhol</span>
+            <span class="sign-name" lang="es" aria-hidden="true">Español</span>
+            <span class="sign-level">A2</span>
+          </li>
+        </ul>
+      </section>
     </div>
-  </main>
 
-  <section class="experiencia fadeInUp" id="experiencia" aria-label="Experiência" data-anime="200">
-    <h2 class="subtitulo">Experiência</h2>
-    <div>
-      <p class="experiencia-texto"><span data-anime="800"> <strong>Hello everyone!</strong> <span data-anime="3000">😁</span></span>
-        <br>
-        <br>
-        Sou um desenvolvedor front-end em formação, com background em infraestrutura e suporte de TI, o que me permite criar interfaces não apenas funcionais, mas alinhadas com performance, segurança e usabilidade em ambientes reais de produção.
-      </p>
-
-      <div class="empresa">
-        <span class="empresa-ano">2023-2026</span>
-        <h3 class="empresa-titulo">SBK <span class="empresa-tit-complement">Tecnologia Ltda.</span></h3>
-        <span class="empresa-titulo empresa-cargo">Analista de Suporte Técnico</span>
-        <p class="empresa-texto">Responsável pela administração de ambientes Microsoft, incluindo gerenciamento e controle de acessos, manutenção de equipamentos, gestão de ativos e inventário, além do atendimento e resolução de chamados por meio de ferramentas ITSM. </p>
-        <ul class="empresa-habilidades">
-          <li>Controle de Acesso</li>
-          <li>Troubleshooting Windows</li>
-          <li>Hyper-V</li>
-          <li>Active Directory</li>
-          <li>ITSM</li>
-          <li>Microsoft 365 (Admin Center)</li>
-          <li>Windows Server</li>
-        </ul>
-      </div>
-
-      <div class="empresa">
-        <span class="empresa-ano">2018-2022</span>
-        <h3 class="empresa-titulo">Carrefour <span class="empresa-tit-complement">Comércio e Indústria Ltda.</span></h3>
-        <span class="empresa-titulo empresa-cargo">Operacional</span>
-        <p class="empresa-texto">Atuação em ambiente de alta demanda, com foco em atendimento ao público, organização de processos, responsabilidade operacional e trabalho em equipe, desenvolvendo habilidades de comunicação e resolução de problemas.</p>
-        <ul class="empresa-habilidades">
-          <li>Responsabiliidade</li>
-          <li>Discrição</li>
-          <li>Comunicação</li>
-          <li>Atendimento ao Público</li>
-          <li>Agilidade Operacional</li>
-          <li>Trabalho Sob Pressão</li>
-
-
-        </ul>
-      </div>
-
-      <div class="empresa empresa-car">
-        <span class="empresa-ano">2014-2015</span>
-        <h3 class="empresa-titulo">CAMP <span class="empresa-tit-complement">Centro de Formação e Integração Social</span></h3>
-        <span class="empresa-titulo empresa-cargo">Aprendiz</span>
-        <p class="empresa-texto">Apoio às rotinas administrativas com organização, controle e distribuição de documentos físicos, incluindo gestão de arquivos inativos conforme normas internas, fortalecendo disciplina, organização e trabalho em equipe.</p>
-        <ul class="empresa-habilidades">
-          <li>Ética</li>
-          <li>Trabalho em Equipe</li>
-          <li>Flexibilidade</li>
-          <li>Organização</li>
-          <li>Proatividade</li>
-          <li>Pontualidade</li>
-
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="formacao" id="formacao" aria-label="Formação" data-anime="400">
-    <div class="formacao-container">
-      <h2 class="subtitulo">Formação</h2>
-      <div>
-        <p class="formacao-texto">
-          Atualmente estou graduando <strong>Ciência da Computação</strong>. Além disso, me mantenho sempre atualizado com cursos online.
-        </p>
-
-        <ul class="faculdade-lista">
-          <li class="faculdade-box">
-            <span class="faculdade-tipo">Barachel</span>
-            <h3 class="faculdade-curso">Ciência da Computação</h3>
-            <span class="faculdade-ano">2022-2026</span>
-            <span class="faculdade-instituicao">UniAmérica</span>
-          </li>
-
-          <li class="faculdade-box">
-            <span class="faculdade-tipo">Curso</span>
-            <h3 class="faculdade-curso">UI/UX Desgin</h3>
-            <span class="faculdade-ano">2022-2023</span>
-            <span class="faculdade-instituicao">Origamid</span>
-          </li>
-
-          <li class="faculdade-box">
-            <span class="faculdade-tipo">Curso</span>
-            <h3 class="faculdade-curso">Desenvolvedor Front-End</h3>
-            <span class="faculdade-ano">2022-2023</span>
-            <span class="faculdade-instituicao">Origamid</span>
-          </li>
-        </ul>
-
-        <ul class="formacao-extra">
-          <li class="formacao-form-ext idiomas">
-            <h3>Idiomas</h3>
-            <span>Inglês</span>
-            <img src="./img/Level.svg" alt="nível 2 de 5" width="70" height="10">
-          </li>
-
-          <li class="formacao-form-ext">
-            <h3>Extras</h3>
-            <p>Noções em Java, Python e SQL.</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer" id="contato" data-anime="600">
-    <div class="footer-container">
-      <h2 class="subtitulo">Contato</h2>
-      <p class="footer-texto">Estou disponível para novos projetos no momento. Entre em contato comigo para marcarmos uma conversa.</p>
-      <ul class="footer-list">
-        <li>
-          <a href="https://www.linkedin.com/in/brunofrnnds/" target="_blank">linkedin.com/in/brunofrnnds</a>
-        </li>
-        <li>
-          <a href="mailto:bnohunt@gmail.com" target="_blank"> bnohunt@gmail.com</a>
-        </li>
-        <li>
-          <a href="https://www.instagram.com/bnohandz" target="_blank">@bnohandz</a>
-        </li>
-        <li>
-          <a href="tel:+5511985814839">(11) 98581-4839</a>
-        </li>
+    <section class="card contact" id="contato" aria-labelledby="contact-title">
+      <img class="tide" src="./img/ondas.webp" srcset="./img/ondas-900.webp 900w, ./img/ondas.webp 2172w" sizes="100vw" loading="lazy" width="2172" height="724" alt="">
+      <h2 id="contact-title"><a href="mailto:bnohunt@gmail.com">Vamos conversar?<svg class="ne" aria-hidden="true">
+            <use href="#arrow" />
+          </svg></a></h2>
+      <ul>
+        <li><a href="mailto:bnohunt@gmail.com">bnohunt@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/brunofrnnds/" target="_blank" rel="noopener">LinkedIn<svg class="ne" aria-hidden="true">
+              <use href="#arrow" />
+            </svg></a></li>
+        <li><a href="https://www.instagram.com/bnohandz" target="_blank" rel="noopener">@bnohandz<svg class="ne" aria-hidden="true">
+              <use href="#arrow" />
+            </svg></a></li>
+        <li><a href="https://www.github.com/bnohandz" target="_blank" rel="noopener">GitHub<svg class="ne" aria-hidden="true">
+              <use href="#arrow" />
+            </svg></a></li>
       </ul>
-      <p class="footer-copy">Bruno Fernandes. Alguns direitos reservados.</p>
-    </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Bruno Fernandes. Alguns direitos reservados.</p>
+    <a href="#inicio">Voltar ao topo <svg aria-hidden="true">
+        <use href="#arrow" />
+      </svg></a>
   </footer>
 
-  <script src="js/plugins/simple-anime.js"></script>
-  <script src="js/script.js"></script>
+  <dialog class="job-dialog" aria-labelledby="job-title">
+    <div class="card-heading">
+      <p></p>
+      <button class="circle" type="button" aria-label="Fechar experiência">
+        <svg aria-hidden="true">
+          <use href="#plus" />
+        </svg>
+      </button>
+    </div>
+    <h2 id="job-title"></h2>
+    <div class="job-body"></div>
+  </dialog>
 </body>
 
 </html>
