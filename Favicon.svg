@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="12" fill="#dce9a9"/>
-  <g stroke="#1c1c19" stroke-width="4">
-    <path id="lines" d="M6 24h36M24 6v36"/>
-    <use href="#lines" transform="rotate(30 24 24)"/>
-    <use href="#lines" transform="rotate(60 24 24)"/>
-  </g>
+  <rect width="48" height="48" rx="11" fill="#f7f6f0"/>
+  <path fill="#2358ed" fill-rule="evenodd" d="
+    M9 6H26C34 6 38 9.5 38 15.5C38 19 36 22 32 23
+    C37 24 40 27 40 32C40 38 35 42 27 42H9Z
+    M18 13V20H25C30.5 20 30.5 13 25 13Z
+    M18 27V35H26C32.5 35 32.5 27 26 27Z"/>
 </svg>
