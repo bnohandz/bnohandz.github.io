@@ -9,7 +9,9 @@
   .portrait.in-view .portrait-mask { animation: uncover .96s var(--ease) .09s backwards; }
   .intro.in-view .star { animation: rotate 36s linear infinite; }
   .location.in-view .globe { animation: rock 7s ease-in-out infinite alternate; }
-  .language.in-view .hello { animation: stamp .9s var(--ease) .14s backwards; }
+  .language.in-view .sign { animation: hang .95s var(--ease) .12s backwards; }
+  .language.in-view .sign-left { animation-delay: .29s; }
+  .sign { transition: rotate .55s var(--ease), scale .55s var(--ease); }
   .in-view .job, .job[open] .job-body, .in-view .studies > div,
   .in-view .group:not(.inactive) li { animation: slide .62s var(--ease) backwards; }
   .in-view .job:nth-of-type(2), .in-view .studies > div + div, .in-view .group li:nth-child(2) { animation-delay: .08s; }
@@ -26,11 +28,14 @@
   .job-dialog[open] { animation: enter .4s var(--ease); }
   .job-dialog[open] .tags li { animation: slide .5s var(--ease) .1s backwards; }
   .paused * { transition: none !important; }
-  .paused :is(.card, .line > span, .contact h2, .portrait-mask, .hello, .job, .studies > div, li, dialog) {
+  .paused :is(.card, .line > span, .contact h2, .portrait-mask, .job, .studies > div, li, dialog) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
   .out-of-view *, .background-tab *, .paused :is(.star, .globe) { animation-play-state: paused !important; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html:not(.paused) .sign:hover { rotate: calc(-.8 * var(--angle)); scale: 1.035; }
 }
 @media (hover: hover) and (pointer: fine) {
   .project:hover .project-photo { transform: scale(1.075); filter: brightness(1.5); }
@@ -69,8 +74,10 @@
 @keyframes rock {
   to { transform: rotate(17deg); }
 }
-@keyframes stamp {
-  from { scale: .72; rotate: 14deg; opacity: 0; }
+@keyframes hang {
+  from { opacity: 0; transform: perspective(600px) rotateY(78deg) rotate(calc(var(--angle) * 4)); }
+  65% { transform: perspective(600px) rotateY(-8deg) rotate(calc(var(--angle) * .55)); }
+  to { transform: perspective(600px) rotateY(0) rotate(var(--angle)); }
 }
 @keyframes slide {
   from { opacity: 0; translate: 0 14px; }
