@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" fill="none" stroke="#d6ba88" stroke-width="1.2">
+  <defs>
+    <g id="shell">
+      <path d="M0 40a40 40 0 0 1 80 0M5 40a35 35 0 0 1 70 0M10 40a30 30 0 0 1 60 0M15 40a25 25 0 0 1 50 0M20 40a20 20 0 0 1 40 0M25 40a15 15 0 0 1 30 0M30 40a10 10 0 0 1 20 0M35 40a5 5 0 0 1 10 0"/>
+    </g>
+    <clipPath id="row"><path d="M0 0h80v20A40 40 0 0 0 40 60 40 40 0 0 0 0 20Z"/></clipPath>
+    <g id="scale" clip-path="url(#row)"><use href="#shell"/></g>
+  </defs>
+  <use href="#scale" x="-40" y="-20"/><use href="#scale" x="40" y="-20"/>
+  <use href="#scale"/><use href="#scale" x="-40" y="20"/><use href="#scale" x="40" y="20"/>
+</svg>

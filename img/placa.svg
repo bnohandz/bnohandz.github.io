@@ -1,21 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="100" viewBox="0 0 440 100">
   <defs>
-    <linearGradient id="metal" x2="0" y2="1">
-      <stop stop-color="#edf1f7"/>
-      <stop offset=".24" stop-color="#83888e"/>
-      <stop offset=".52" stop-color="#d7dde1"/>
-      <stop offset=".8" stop-color="#787c84"/>
-      <stop offset="1" stop-color="#b6b9bd"/>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#d7ae73"/>
+      <stop offset=".09" stop-color="#e9c58a"/>
+      <stop offset=".48" stop-color="#ebcb93"/>
+      <stop offset="1" stop-color="#cca36a"/>
     </linearGradient>
-    <linearGradient id="enamel" gradientUnits="userSpaceOnUse" x1="65" y1="100" x2="254" y2="-104">
-      <stop stop-color="#fffef7"/>
-      <stop offset=".61" stop-color="#f7f6ef"/>
-      <stop offset=".615" stop-color="#dddcd6"/>
-      <stop offset="1" stop-color="#f4f3ee"/>
-    </linearGradient>
-    <path id="arrow" d="M17 5H360Q364 5 368 7L430 43Q439 48 430 53L368 89Q364 91 360 91H17Q6 91 6 80V16Q6 5 17 5Z"/>
+    <path id="arrow" d="M6 5H365L434 48 365 91H6Z"/>
+    <clipPath id="board"><use href="#arrow"/></clipPath>
+    <pattern id="grain" width="440" height="31" patternUnits="userSpaceOnUse">
+      <path d="M0 4Q56 1 87 4T196 5 284 6 440 3M0 7Q61 4 123 9T248 6 440 11M0 15Q80 10 118 16T281 15 440 15M0 26Q160 22 215 27T367 20 440 27" fill="none" stroke="#84542f" opacity=".18"/>
+    </pattern>
   </defs>
-  <use href="#arrow" transform="translate(0 4)" stroke="url(#metal)" stroke-width="8" fill="url(#metal)"/>
-  <use href="#arrow" fill="url(#enamel)" stroke="#f8f8f3" stroke-width="6"/>
-  <use href="#arrow" fill="none" stroke="#202020" stroke-width="4.5"/>
+  <use href="#arrow" y="5" stroke="#402017" stroke-width="5" fill="#6c3923"/>
+  <use href="#arrow" fill="url(#wood)" stroke="#e2bc7e" stroke-width="5"/>
+  <use href="#arrow" fill="url(#grain)"/>
+  <use href="#arrow" clip-path="url(#board)" fill="none" stroke="#5d3121" stroke-width="6"/>
 </svg>

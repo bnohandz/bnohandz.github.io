@@ -5,8 +5,8 @@
   justify-content: space-between;
   min-height: 340px;
   gap: 12px;
-  background: #151515;
-  color: #faf9f5;
+  background: #191a17;
+  color: var(--cream);
 }
 .project::before, .project-photo {
   position: absolute;
@@ -25,13 +25,13 @@
   top: 6%;
   object-position: 50% 4%;
   mask-image: linear-gradient(transparent 15%, #000 30%);
-  filter: brightness(1.2);
+  filter: brightness(1.35) sepia(.43);
 }
-.project p { font-size: clamp(.94rem, 1.18vw, 1.25rem); }
+.project p { font-size: .84rem; letter-spacing: .11em; text-transform: uppercase; color: var(--gold); }
 .project h2 { margin-top: 12px; }
-.project h2 img { width: clamp(140px, 14vw, 220px); height: auto; max-width: 100%; }
+.project h2 img { width: clamp(140px, 14vw, 220px); height: auto; max-width: 100%; filter: sepia(.45); }
 .project .circle {
-  border: 1px solid #ffffffb3;
+  border: 1px solid var(--gold);
   width: clamp(48px, 4.3vw, 67px);
   font-size: clamp(1.6rem, 2.2vw, 2rem);
 }

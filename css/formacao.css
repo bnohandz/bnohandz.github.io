@@ -1,34 +1,27 @@
-.education { background: var(--cream); }
-.studies {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--pad);
-  margin-top: var(--pad);
+.education { background: var(--paper); color: var(--ink); }
+.studies { display: grid; gap: 22px; margin-top: var(--pad); }
+.degree, .courses { padding-top: 18px; border-top: var(--brown-rule); }
+.studies p { font-size: clamp(.9rem, 1.06vw, 1.1rem); }
+.studies span { margin-left: .8em; color: #60513f; font-size: .92em; }
+.studies h3 { font-weight: 590; line-height: 1.15; letter-spacing: -.035em; }
+.degree h3 { font: 590 min(clamp(2.1rem, 3.1vw, 3.35rem), 15cqw)/1 var(--serif); margin: .3em 0; }
+.courses { display: grid; grid-template-columns: 1fr 1.26fr; gap: 15px; }
+.courses > p { grid-column: 1 / -1; }
+.courses h3 { font-size: clamp(1.1rem, 1.36vw, 1.36rem); margin-bottom: 6px; }
+.courses div p { display: flex; flex-wrap: wrap; gap: 0 .65em; font-size: .89rem; }
+.courses p span { margin: 0; white-space: nowrap; }
+@container (max-width: 22rem) {
+  .courses { grid-template-columns: 1fr; }
+  .courses h3 { font-size: min(1.2rem, 8cqw); }
 }
-.degree, .courses {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  padding-top: 18px;
-  border-top: var(--rule);
-}
-.studies p { font-size: clamp(.9rem, 1.25vw, 1.2rem); }
-.studies h3 { font-weight: 560; }
-.degree h3 {
-  font-size: clamp(2rem, 4vw, 4rem);
-  line-height: .96;
-  letter-spacing: -.075em;
-}
-.studies span { margin-left: .8em; font-size: .88em; }
-.courses h3 { font-size: clamp(1.15rem, 1.7vw, 1.8rem); line-height: 1.2; letter-spacing: -.045em; margin-bottom: 5px; }
 
 .language {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: var(--pad) 0 0;
-  background: radial-gradient(ellipse at 42% 68%, #521820, #30070e 80%);
+  background: #832f20;
+  min-height: 300px;
   color: var(--cream);
   container-type: inline-size;
 }
@@ -51,11 +44,10 @@
   bottom: 0;
   left: 47%;
   width: 6%;
-  border: 1px solid #646268;
-  border-radius: 50% 50% 0 0 / 2.5cqw 2.5cqw 0 0;
+  border: 1px solid #452819;
   background:
-    linear-gradient(#ffffff88, transparent 1cqw, #16161b88 2cqw, transparent 3cqw),
-    linear-gradient(90deg, #646166, #c9c8c6 22%, #fffefa 37%, #b5b6bb 69%, #5f5e67);
+    repeating-linear-gradient(92deg, transparent 0 3px, #57261440 3px 4px),
+    linear-gradient(90deg, #60361d, #ac6639 11% 26%, #955630 30% 80%, #60361d 80%);
 }
 .sign {
   --angle: -7deg;
@@ -63,7 +55,7 @@
   width: 94%;
   aspect-ratio: 4.4;
   justify-self: end;
-  color: #171719;
+  color: #2b1d14;
   transform: rotate(var(--angle));
   filter: drop-shadow(0 1.2cqw .75cqw #14030678);
 }
@@ -83,15 +75,17 @@
   top: 48%;
   translate: -50% -50%;
 }
-.sign img { left: 13%; width: 13.5%; height: auto; }
+.sign img { left: 13%; width: 13.5%; height: auto; filter: sepia(.35) saturate(.88); }
 .sign-name {
   left: 43%;
-  font-size: 14.4cqw;
-  font-weight: 950;
+  white-space: nowrap;
+  font-size: 12.6cqw;
+  font-weight: 680;
+  font-family: var(--serif);
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: -.045em;
-  transform: scaleX(.65);
+  transform: scaleX(.7);
 }
 .sign-level {
   left: 74%;
@@ -99,10 +93,10 @@
   place-items: center;
   width: 13%;
   height: 51%;
-  color: #fffef7;
-  background: #19191c;
-  border-radius: 1.1cqw;
-  font-weight: 800;
+  color: #fff3d7;
+  background: #81301e;
+  border-radius: .42cqw;
+  font-weight: 650;
   font-size: 7cqw;
   letter-spacing: -.04em;
 }
@@ -110,14 +104,6 @@
 .sign-left .sign-name { left: 57%; }
 .sign-left .sign-level { left: 26%; }
 
-@media (min-width: 761px) and (max-width: 960px) {
-  .studies { gap: 18px; }
-  .studies p { font-size: .86rem; }
-  .degree h3 { font-size: 3.85vw; }
-}
 @media (max-width: 760px) {
-  .studies { grid-template-columns: 1fr; }
-  .studies br { display: none; }
-  .degree h3 { font-size: clamp(2rem, 6vw, 3rem); }
-  .courses h3 { font-size: 1.37rem; }
+  .language { min-height: clamp(290px, 79vw, 355px); }
 }

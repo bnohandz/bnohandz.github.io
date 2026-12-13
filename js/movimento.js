@@ -5,7 +5,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 function observeCards(onChange) {
-  const cards = document.querySelectorAll('.card');
+  const cards = document.querySelectorAll('.card, .art');
   if (!('IntersectionObserver' in window)) {
     root.classList.remove('preparing');
     return;
@@ -30,27 +30,62 @@ function observeCards(onChange) {
 }
 
 function setupParallax() {
+  const print = document.querySelector('.print');
   const portrait = document.querySelector('.portrait');
   let frame = 0;
 
   function update() {
     frame = 0;
     if (root.classList.contains('paused')) {
+      print.style.removeProperty('--drift');
       portrait.style.removeProperty('--parallax');
-    } else if (!portrait.classList.contains('out-of-view')) {
+      return;
+    }
+    if (!print.classList.contains('out-of-view')) {
+      const y = Math.min(16, window.scrollY * .035);
+      print.style.setProperty('--drift', `${y}px`);
+    }
+    if (!portrait.classList.contains('out-of-view')) {
       const { top, height } = portrait.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, -top / height));
-      portrait.style.setProperty('--parallax', `${progress * 8}%`);
+      const progress = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight + height)));
+      portrait.style.setProperty('--parallax', `${progress * 5}%`);
     }
   }
   function schedule() {
-    if (!frame && !document.hidden && !root.classList.contains('paused') && !portrait.classList.contains('out-of-view')) {
-      frame = requestAnimationFrame(update);
-    }
+    if (frame || document.hidden || root.classList.contains('paused')) return;
+    if (print.classList.contains('out-of-view') && portrait.classList.contains('out-of-view')) return;
+    frame = requestAnimationFrame(update);
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   return update;
+}
+
+// As coordenadas pertencem ao viewBox da gravura, inclusive em telas de toque.
+function setupRipples() {
+  const print = document.querySelector('.print');
+  const water = print.querySelector('.foam');
+  let last = -Infinity;
+
+  function ripple(event) {
+    if (root.classList.contains('paused') || event.timeStamp - last < 440) return;
+    if (event.type === 'pointermove' && event.pointerType === 'touch') return;
+    last = event.timeStamp;
+    const { left, top, width, height } = water.getBoundingClientRect();
+    const ring = document.createElementNS(water.namespaceURI, 'g');
+    ring.classList.add('ripple');
+    const shape = document.createElementNS(water.namespaceURI, 'use');
+    shape.setAttribute('href', '#ripple');
+    ring.append(shape);
+    const x = (event.clientX - left) / width * water.viewBox.baseVal.width;
+    const y = (event.clientY - top) / height * water.viewBox.baseVal.height;
+    ring.setAttribute('transform', `translate(${x} ${y})`);
+    ring.addEventListener('animationend', () => ring.remove());
+    ring.addEventListener('animationcancel', () => ring.remove());
+    water.append(ring);
+  }
+  print.addEventListener('pointermove', ripple, { passive: true });
+  print.addEventListener('pointerdown', ripple, { passive: true });
 }
 
 function setupMagnets() {
@@ -69,20 +104,24 @@ function setupMagnets() {
 export function setupMotion(updateClock) {
   const button = document.querySelector('.motion-toggle');
   const updateArt = setupArt(pointer);
-  const updatePortrait = setupParallax();
+  const updateParallax = setupParallax();
   let paused = false;
 
   function sync() {
     updateArt(paused, reduced.matches);
-    updatePortrait();
+    updateParallax();
     updateClock();
   }
   function setMotion() {
     root.classList.toggle('paused', paused || reduced.matches);
+    if (paused || reduced.matches) {
+      document.querySelectorAll('.ripple').forEach(ring => ring.remove());
+    }
     root.classList.toggle('background-tab', document.hidden);
     button.hidden = reduced.matches;
     button.title = paused ? 'Retomar animações' : 'Pausar animações';
     button.setAttribute('aria-label', button.title);
+    button.querySelector('span').textContent = button.title;
     sync();
   }
 
@@ -92,6 +131,7 @@ export function setupMotion(updateClock) {
   });
   document.addEventListener('visibilitychange', setMotion);
   reduced.addEventListener('change', setMotion);
+  setupRipples();
   setupMagnets();
   observeCards(sync);
   setMotion();

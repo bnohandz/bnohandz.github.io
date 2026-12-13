@@ -5,32 +5,58 @@
   src: url("../fonts/dm-sans.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond.woff2") format("woff2");
+}
+
 :root {
-  --ground: #232220;
-  --ink: #1c1c19;
-  --cream: #ebe9df;
-  --lavender: #c9bbe1;
-  --sage: #b8cbb5;
-  --peach: #f2ad8b;
-  --lime: #dce9a9;
-  --gap: clamp(12px, 1.15vw, 19px);
-  --radius: clamp(22px, 2vw, 34px);
-  --pad: clamp(24px, 2.25vw, 36px);
-  --rule: 1px solid rgb(28 28 25 / 28%);
+  --ink: #0e181c;
+  --sea: #142429;
+  --cream: #f4e4c7;
+  --paper: #e8d3ad;
+  --muted: #c2beb0;
+  --red: #e5573d;
+  --lacquer: #ba3e26;
+  --gold: #d3ac77;
+  --gap: clamp(14px, 1.45vw, 24px);
+  --pad: clamp(22px, 2.4vw, 40px);
+  --rule: 1px solid rgb(225 201 162 / 28%);
+  --brown-rule: 1px solid rgb(56 39 16 / 36%);
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --heading: clamp(1.875rem, 2.55vw, 2.7rem);
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --heading: clamp(2.3rem, 3.4vw, 3.5rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, figure { margin: 0; }
 body {
-  background: var(--ground);
+  background: var(--ink);
   color: var(--cream);
-  font: 450 1rem/1.4 "DM Sans", Arial, sans-serif;
-  letter-spacing: -.025em;
+  font: 430 1rem/1.5 "DM Sans", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
+body::before, body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+body::before {
+  height: min(68vw, 1140px);
+  background: url("../img/correntes.svg") center top / cover;
+  opacity: .18;
+  mask-image: linear-gradient(transparent 4%, black 40%, black 80%, transparent);
+}
+body::after {
+  position: fixed;
+  z-index: 10;
+  background: url("../img/grao.svg");
+  opacity: .11;
+  mix-blend-mode: soft-light;
+}
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 button {
@@ -46,7 +72,7 @@ img, svg { display: block; }
 svg { width: 1em; height: 1em; flex-shrink: 0; }
 .symbols { position: absolute; width: 0; height: 0; }
 [hidden] { display: none !important; }
-::selection { background: #38344c; color: white; }
+::selection { background: var(--lacquer); color: white; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 :target { scroll-margin-top: var(--gap); }
 .sr-only, .skip:not(:focus) {
@@ -65,42 +91,11 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
   background: var(--ink);
   padding: .75rem 1rem;
 }
+.panel, .job-dialog, .footer { overflow-wrap: anywhere; }
 
-.wrap { width: min(92.5%, 1480px); margin-inline: auto; }
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(clamp(230px, 21.5vw, 345px), auto) minmax(clamp(100px, 8.65vw, 138px), auto);
-  gap: var(--gap);
-  color: var(--ink);
-}
-.card {
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: var(--radius);
-  padding: var(--pad);
-}
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("../img/grao.svg");
-  opacity: .055;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-}
-.intro { grid-column: span 6; grid-row: span 2; }
-.portrait { grid-column: span 3; grid-row: span 2; }
-.art, .location { grid-column: span 3; }
-.experience { grid-column: span 5; }
-.projects, .language { grid-column: span 4; }
-.skills { grid-column: span 3; }
-.education { grid-column: span 8; }
-.contact { grid-column: 1 / -1; }
-
-h2 { font-size: var(--heading); font-weight: 570; letter-spacing: -.065em; line-height: 1.06; }
+.wrap { width: min(87.5%, 1420px); margin-inline: auto; position: relative; }
+h1, h2, .brand { font-family: var(--serif); font-weight: 550; }
+h2 { font-size: var(--heading); line-height: 1; letter-spacing: -.045em; }
 .circle {
   display: grid;
   place-items: center;
@@ -111,28 +106,51 @@ h2 { font-size: var(--heading); font-weight: 570; letter-spacing: -.065em; line-
   font-size: 1.5rem;
 }
 .ne { transform: rotate(-45deg); }
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--pad);
+  border: var(--rule);
+  border-radius: 6px;
+  background: var(--sea);
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/grao.svg");
+  mix-blend-mode: multiply;
+  opacity: .14;
+  pointer-events: none;
+}
+.portrait, .language { grid-column: span 3; }
+.experience, .education { grid-column: span 5; container-type: inline-size; }
+.projects, .skills { grid-column: span 4; }
+.experience h2, .education h2 { font-size: min(var(--heading), 18cqw); }
 
-@media (max-width: 1060px) {
-  :root { --pad: 24px; }
-  .bento { grid-template-rows: auto minmax(220px, auto) minmax(100px, auto); }
-  .intro { grid-column: span 7; grid-row: auto; }
-  .portrait { grid-column: span 5; grid-row: auto; }
-  .art, .location { grid-column: span 4; }
-  .experience { grid-column: 5 / -1; grid-row: 2 / 4; }
-  .projects { grid-column: span 7; }
-  .skills { grid-column: span 5; }
+/* Evita ampliar as fotos junto com o currículo expandido sem JavaScript. */
+@media (min-width: 761px) {
+  .bento:has(details[open]) :is(.projects, .portrait) {
+    align-self: start;
+    height: clamp(380px, 35vw, 520px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .wrap { width: 91%; }
+  .bento { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  :root { --gap: 10px; --pad: clamp(20px, 5.6vw, 30px); --radius: 22px; }
-  .wrap { width: min(calc(100% - 26px), 580px); }
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto minmax(38vw, auto) auto;
-  }
-  .bento > * { grid-column: 1 / -1; grid-row: auto; }
-  .bento .portrait { grid-column: 1; grid-row: 2 / 4; }
-  .bento .art, .bento .location { grid-column: 2; }
-}
-@media (min-width: 630px) and (max-width: 760px) {
-  .bento { grid-template-rows: auto 260px auto; }
+  :root { --pad: clamp(21px, 5.6vw, 30px); }
+  .wrap { width: min(calc(100% - 42px), 580px); }
+  body::before { height: 970px; background-position: 70% 10%; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento > * { grid-column: 1; }
 }

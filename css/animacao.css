@@ -1,14 +1,23 @@
 @media (prefers-reduced-motion: no-preference) {
   html:not(.paused) { scroll-behavior: smooth; }
   .preparing .card:not(.in-view) { opacity: 0; }
-  .card.in-view { animation: enter .7s var(--ease) var(--delay, 0s) backwards; }
-  .intro.in-view .line > span {
-    animation: headline .95s var(--ease) .08s backwards;
+  .panel.in-view, .intro.in-view, .location.in-view {
+    animation: enter .76s var(--ease) var(--delay, 0s) backwards;
   }
-  .intro.in-view .line + .line > span { animation-delay: .17s; }
+  .intro.in-view .line > span { animation: headline 1s var(--ease) .08s backwards; }
+  .intro.in-view .line + .line > span { animation-delay: .19s; }
+  .intro.in-view .actions { animation: slide .8s var(--ease) .28s backwards; }
+  .print.in-view { animation: ink 1.42s var(--ease) backwards; }
+  .koi { transform: translateY(var(--drift, 0)); }
+  .in-view .foam g:not(.ripple) { animation: spray 5s ease-out infinite; }
+  .foam g:nth-child(2) { animation-delay: -2s; }
+  .foam g:nth-child(3) { animation-delay: -1s; }
+  .foam g:nth-child(4) { animation-delay: -3.5s; }
+  .ripple use {
+    transform-origin: 0 0;
+    animation: ripple 1.8s ease-out both;
+  }
   .portrait.in-view .portrait-mask { animation: uncover .96s var(--ease) .09s backwards; }
-  .intro.in-view .star { animation: rotate 36s linear infinite; }
-  .location.in-view .globe { animation: rock 7s ease-in-out infinite alternate; }
   .language.in-view .sign { animation: hang .95s var(--ease) .12s backwards; }
   .language.in-view .sign-left { animation-delay: .29s; }
   .sign { transition: rotate .55s var(--ease), scale .55s var(--ease); }
@@ -18,41 +27,56 @@
   .in-view .job:nth-of-type(3), .in-view .group li:nth-child(3) { animation-delay: .16s; }
   .in-view .job:nth-of-type(4), .in-view .group li:nth-child(4) { animation-delay: .24s; }
   .project-photo { transition: transform .85s var(--ease), filter .7s; }
-  .circle, .menu-toggle span, .contact-link, .contact a, .footer a, .group li {
-    transition: background-color .3s, color .3s, translate .35s var(--ease), scale .35s var(--ease), transform .35s var(--ease);
+  .circle, .menu-toggle span, a, .motion-toggle, .group li {
+    transition: background-color .25s, color .25s, translate .35s var(--ease), transform .35s var(--ease);
   }
-  .circle svg, .contact svg, .contact-link svg, .layers path, .job-link strong {
-    transition: transform .5s var(--ease), translate .5s var(--ease);
+  .header nav a::before, .header svg, .contact svg, .actions svg, .job-link strong, .job-link svg {
+    transition: transform .5s var(--ease), translate .5s var(--ease), color .3s;
   }
   .contact.in-view h2 { animation: contact-reveal .85s var(--ease) .09s backwards; }
+  .contact.in-view .tide { animation: swell 1.3s var(--ease) backwards; }
   .job-dialog[open] { animation: enter .4s var(--ease); }
   .job-dialog[open] .tags li { animation: slide .5s var(--ease) .1s backwards; }
   .paused * { transition: none !important; }
-  .paused :is(.card, .line > span, .contact h2, .portrait-mask, .job, .studies > div, li, dialog) {
+  .paused :is(.card, .line > span, .actions, .contact h2, .tide, .portrait-mask, .job, .studies > div, li, dialog) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
-  .out-of-view *, .background-tab *, .paused :is(.star, .globe) { animation-play-state: paused !important; }
+  .out-of-view *, .background-tab *, .paused .foam g { animation-play-state: paused !important; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   html:not(.paused) .sign:hover { rotate: calc(-.8 * var(--angle)); scale: 1.035; }
+  html:not(.paused) .project:hover .project-photo { transform: scale(1.07); filter: brightness(1.5) sepia(.2); }
+  html:not(.paused) .contact a:hover svg, html:not(.paused) .contact-link:hover svg { translate: .09em -.09em; }
+  html:not(.paused) .actions a:hover svg { translate: 0 .18em; }
+  html:not(.paused) .job-link:hover strong, html:not(.paused) .group li:hover { translate: 5px; }
+  html:not(.paused) button.job-link:hover svg { transform: rotate(90deg); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .project:hover .project-photo { transform: scale(1.075); filter: brightness(1.5); }
-  .project:hover .circle { background: var(--cream); color: var(--ink); }
-  .contact-link:hover, .down:hover { background: var(--lime); color: var(--ink); }
-  .contact a:hover, .footer a:hover { color: var(--lime); }
-  .contact a:hover svg, .contact-link:hover svg { translate: .09em -.09em; }
-  .controls button:hover, .motion-toggle:hover { background: var(--ink); color: var(--cream); }
-  .job-link:hover strong { translate: 4px; }
-  .experience:hover .layers path:first-child { translate: 0 -4px; }
-  .experience:hover .layers path:last-child { translate: 0 4px; }
-  .group li:hover { transform: rotate(0); scale: 1.05; z-index: 1; }
+  .project:hover .circle, .contact-link:hover, .controls button:hover { background: var(--cream); color: var(--ink); }
+  .contact-link:hover svg { color: inherit; }
+  .primary:hover { background-color: #a6311c; }
+  .contact a:hover, .footer a:hover, .down:hover, .motion-toggle:hover, .job-link:hover strong { color: var(--gold); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .project:hover .project-photo { transform: none; }
-  .group li:hover { scale: none; }
+}
+@keyframes ink {
+  from { clip-path: circle(0% at 50% 25%); opacity: 0; }
+  to { clip-path: circle(95% at 50% 25%); }
+}
+@keyframes spray {
+  0%, 100% { opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(7px, -22px); }
+}
+@keyframes ripple {
+  from { transform: scale(.12); opacity: 0; }
+  15% { opacity: .68; }
+  to { transform: scale(1.25); opacity: 0; }
+}
+@keyframes swell {
+  from { transform: translateY(16%); opacity: .36; }
 }
 @keyframes contact-reveal {
   from { clip-path: inset(0 100% 0 0); }
@@ -67,12 +91,6 @@
 @keyframes uncover {
   from { clip-path: inset(0 0 100%); }
   to { clip-path: inset(0); }
-}
-@keyframes rotate {
-  to { transform: rotate(360deg); }
-}
-@keyframes rock {
-  to { transform: rotate(17deg); }
 }
 @keyframes hang {
   from { opacity: 0; transform: perspective(600px) rotateY(78deg) rotate(calc(var(--angle) * 4)); }
